@@ -12,14 +12,29 @@
 
 ## 1. Acceptance rules (write and commit BEFORE the gold standard)
 
-Written on: ____ · commit: ____
+Written on: 2 Dec 2026 (decisions by Linh; wording by Claude, approved by Linh) · commit: ____
 
-- What a correct answer must contain:
-  -
-- How borderline cases are judged (e.g. two requirements merged into one; a requirement worded more broadly than the gold one):
-  -
-- What counts as invalid (out of scope, invented, duplicate):
-  -
+These rules go into the LLM judge's fixed prompt (task 2.5) and apply identically in every experiment.
+
+**A. Conflicting or unclear facts in the brief**
+- Team leader approval limit ($20,000 vs $25,000): **either value is correct**, and so is flagging it. The gold standard sets the limits as a delegation of authority table (one rule with all levels); an engine answer that captures a delegation of authority table with any reasonable values for the conflicting level counts as a match.
+
+**B. Matching engine requirements to gold requirements**
+- **Merged:** one engine requirement that fully covers two (or more) gold requirements counts as a **match for each** of them.
+- **Broader or vaguer:** an engine requirement too general to test against a gold requirement (e.g. "The system shall manage excesses" vs specific excess requirements) is **no match**.
+- **Extra but sensible:** an engine requirement that is in scope and reasonable but not in the gold standard (e.g. audit logging) is **neutral**: not counted as correct or invalid. Each one is listed in the run's score report for Linh to review; genuinely good ones are added to the gold standard at the re-review, with the date recorded below.
+
+**C. Invalid**
+- Anything outside the four scope areas: paying claimants and repairers; claim reserves; collecting excesses and premiums; recoveries from at-fault parties and salvage. (E.g. premium setting, underwriting, policy sales.)
+- Anything from off-topic items in the brief (e.g. the Christmas party budget).
+- Invented facts: figures, systems or rules not stated in or reasonably implied by the brief.
+- Duplicates: two engine requirements that say the same thing; the second counts as invalid.
+- **Keep, don't discard:** invalid out-of-scope items are listed separately in the score report under "Future scope" for Linh to review as possible future work. They still count as invalid for scoring.
+
+**D. Must-have vs nice-to-have**
+- **Must-have:** every requirement and rule that stops money being lost or paid wrongly, and every requirement needed to deliver the four scope areas. This includes duplicate payment prevention, bank detail change verification, delegation of authority approvals, segregation of duties, payment holds, excess and overdue premium deductions, GST treatment, reserve updates, recovery and salvage tracking, and reconciliation.
+- **Nice-to-have** (`must_have: false`): speed or timing targets, report formats and convenience features.
+- Coverage (H1) is measured on must-haves only; nice-to-haves are reported separately.
 
 ## 2. Build log
 
