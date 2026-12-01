@@ -12,7 +12,7 @@
 
 ## 1. Acceptance rules (write and commit BEFORE the gold standard)
 
-Written on: 2 Dec 2026 (decisions by Linh; wording by Claude, approved by Linh) · commit: ____
+Written on: 2 Dec 2026 (decisions by Linh; wording by Claude, approved by Linh) · commit: b45bd6b (brief: a51da65)
 
 These rules go into the LLM judge's fixed prompt (task 2.5) and apply identically in every experiment.
 

@@ -1,0 +1,17 @@
+# Titan Car Insurance business rules. applies_to: processes or steps. quote: optional, word for word.
+- id: RUL-001
+  statement: The excess (usually $800) is deducted from the payment to the customer. If a partner repairer collects the excess from the customer, Titan pays the repairer the invoice minus the excess.
+  quote: The excess (usually $800) should be taken off what we pay the customer
+  applies_to: [PRC-005.2, PRC-007.2]
+- id: RUL-002
+  statement: If a customer is behind on premium when they claim, the overdue premium is deducted from the claim payment.
+  quote: If a customer is behind on premium when they claim, the overdue amount should come off the claim payment
+  applies_to: [PRC-007.3]
+- id: RUL-003
+  statement: Repairer invoices include GST, which Titan claims back. Customers registered for GST who use the car for business are paid the amount excluding GST.
+  quote: For customers who are registered for GST and use the car for business, we only pay the amount excluding GST
+  applies_to: [PRC-005.3, PRC-007.4]
+- id: RUL-004
+  statement: Repairers are paid in a weekly batch.
+  quote: Repairers are paid in a weekly batch
+  applies_to: [PRC-006]

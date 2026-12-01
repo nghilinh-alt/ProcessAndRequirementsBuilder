@@ -1,0 +1,58 @@
+# Problem items from problem.md. Each quote appears exactly once, word for word.
+- id: PRB-001
+  kind: statement
+  quote: We handle about 1,000 claims a month and the finance team is ten people
+- id: PRB-002
+  kind: pain_point
+  quote: Most of it runs on spreadsheets and email
+- id: PRB-003
+  kind: pain_point
+  quote: Last financial year we found about $180,000 in duplicate payments to repairers
+- id: PRB-004
+  kind: pain_point
+  quote: a fraudster emailed us pretending to be a repairer and changed their bank details
+- id: PRB-005
+  kind: constraint
+  quote: Any change to a payee's bank details must be checked with the payee before we pay
+- id: PRB-006
+  kind: pain_point
+  quote: Month-end takes the team six working days
+- id: PRB-007
+  kind: pain_point
+  quote: The claim reserves in the claims system are often out of date
+- id: PRB-008
+  kind: pain_point
+  quote: most recoveries are never chased
+- id: PRB-009
+  kind: pain_point
+  quote: no one checks that the auction proceeds actually arrive
+- id: PRB-010
+  kind: goal
+  quote: I want a proper system and processes for this, not more spreadsheets
+- id: PRB-011
+  kind: pain_point
+  quote: Approvals are done by email and nobody can find them later
+- id: PRB-012
+  kind: pain_point
+  quote: Sometimes the person who keys in a payment also approves it
+- id: PRB-013
+  kind: pain_point
+  quote: Sam says the excess often gets missed
+- id: PRB-014
+  kind: constraint
+  quote: If a customer is behind on premium when they claim, the overdue amount should come off the claim payment
+- id: PRB-015
+  kind: pain_point
+  quote: officers don't always know whether a customer is registered for GST
+- id: PRB-016
+  kind: pain_point
+  quote: Today this relies on someone remembering
+- id: PRB-017
+  kind: goal
+  quote: finance needs a daily file of payments from the claims system so the finance system and the bank can be matched automatically
+- id: PRB-018
+  kind: pain_point
+  quote: We paid the same repairer invoice twice because it came in by email and through the repairer portal
+- id: PRB-019
+  kind: actor
+  quote: "Attendees: Priya (CFO), Mark (Claims Manager), Josh (Finance Manager), Sam (claims officer), Lee (payments officer)"

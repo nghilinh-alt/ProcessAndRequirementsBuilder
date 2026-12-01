@@ -1,0 +1,39 @@
+# Titan Car Insurance requirements. REQ-F functional, REQ-N non-functional. must_have defaults to true.
+
+# --- CAP-001 Claim payments ---
+- id: REQ-F-001
+  statement: The system shall receive repairer invoices from both the repairer portal and email into a single register, each linked to its claim.
+  from: [PRC-004.1, PRC-004.4]
+- id: REQ-F-002
+  statement: The system shall match each repairer invoice to its claim and the approved repair quote before it can be paid.
+  from: [PRC-004.2]
+- id: REQ-F-003
+  statement: The system shall pay a partner repairer the invoice amount minus the excess when the repairer collected the excess from the customer.
+  from: [RUL-001]
+- id: REQ-F-004
+  statement: The system shall record the GST on each repairer invoice so it can be claimed back.
+  from: [RUL-003]
+- id: REQ-F-005
+  statement: The system shall produce a weekly payment file for the bank containing all approved repairer payments that are not on hold.
+  from: [PRC-006, RUL-004]
+- id: REQ-F-006
+  statement: The system shall record every repairer and customer payment against its claim.
+  from: [PRC-006.4, PRC-008.4]
+- id: REQ-F-007
+  statement: The system shall calculate customer settlements for cash settlements, hire car and towing refunds, and total loss payouts.
+  from: [PRC-007.1]
+- id: REQ-F-008
+  statement: The system shall deduct the excess from a customer payment unless a partner repairer has collected it.
+  from: [RUL-001]
+- id: REQ-F-009
+  statement: The system shall show whether the customer has already paid the excess to the repairer.
+  from: [PRC-007.2]
+- id: REQ-F-010
+  statement: The system shall deduct any overdue premium from the claim payment.
+  from: [RUL-002]
+- id: REQ-F-011
+  statement: The system shall record whether a customer is registered for GST and uses the car for business, and pay those customers the amount excluding GST.
+  from: [RUL-003]
+- id: REQ-F-012
+  statement: The system shall only pay a customer to bank details that have been verified.
+  from: [PRC-008.1]

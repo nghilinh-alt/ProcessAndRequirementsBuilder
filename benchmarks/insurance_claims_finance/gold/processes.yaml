@@ -1,0 +1,135 @@
+# Titan Car Insurance: capabilities (L1) → L2 → L3 → L4. Outline agreed by Linh 2 Dec 2026.
+# L4 activities and steps are added capability by capability.
+
+- id: CAP-001
+  name: Claim payments
+  from_problems: [PRB-001, PRB-002, PRB-010]
+  processes:
+    - id: PRC-001
+      name: Manage claim payments
+      children:
+        - id: PRC-002
+          name: Pay repairers
+          actors: [Payments officer, Repairer]
+          children:
+            - id: PRC-004
+              name: Receive and register a repairer invoice
+              inputs: [Repairer invoice (portal or email)]
+              outputs: [Registered invoice linked to the claim]
+              steps:
+                - Receive the invoice through the repairer portal or by email
+                - Match the invoice to the claim and the approved repair quote
+                - Check the invoice hasn't already been received
+                - Register the invoice against the claim
+            - id: PRC-005
+              name: Calculate the repairer payment
+              steps:
+                - Take the invoice amount, including GST
+                - Deduct the excess if the partner repairer collected it from the customer
+                - Record the GST to be claimed back
+            - id: PRC-006
+              name: Run the weekly repairer payment batch
+              actors: [Payments officer]
+              outputs: [Bank payment file, Payments recorded against claims]
+              steps:
+                - Select approved repairer payments
+                - Leave out payments on hold
+                - Create the payment file for the bank
+                - Record each payment against its claim
+        - id: PRC-003
+          name: Pay customers
+          actors: [Claims officer, Customer]
+          children:
+            - id: PRC-007
+              name: Calculate the customer settlement
+              inputs: [Claim details, Policy and premium status, Customer GST status]
+              steps:
+                - Work out the amount owed (cash settlement, hire car and towing refunds, or total loss payout)
+                - Deduct the excess unless a partner repairer collected it
+                - Deduct any overdue premium
+                - Pay the amount excluding GST if the customer is registered for GST and uses the car for business
+            - id: PRC-008
+              name: Pay the customer
+              steps:
+                - Check the customer's bank details are verified
+                - Submit the payment for approval
+                - Release the payment
+                - Record the payment against the claim
+
+- id: CAP-002
+  name: Payee management
+  from_problems: [PRB-004, PRB-005]
+  processes:
+    - id: PRC-010
+      name: Manage payees
+      children:
+        - id: PRC-011
+          name: Set up a payee
+        - id: PRC-012
+          name: Change a payee's bank details
+
+- id: CAP-003
+  name: Payment controls
+  from_problems: [PRB-003, PRB-011, PRB-012, PRB-016, PRB-018]
+  processes:
+    - id: PRC-020
+      name: Control claim payments
+      children:
+        - id: PRC-021
+          name: Approve payments
+        - id: PRC-022
+          name: Detect duplicate payments
+        - id: PRC-023
+          name: Hold and release payments
+
+- id: CAP-004
+  name: Claim reserving
+  from_problems: [PRB-007]
+  processes:
+    - id: PRC-030
+      name: Manage claim reserves
+      children:
+        - id: PRC-031
+          name: Set the reserve at lodgement
+        - id: PRC-032
+          name: Update the reserve
+        - id: PRC-033
+          name: Report reserves at month-end
+
+- id: CAP-005
+  name: Excess and premium collection
+  from_problems: [PRB-013, PRB-014, PRB-015]
+  processes:
+    - id: PRC-040
+      name: Collect amounts owed by customers
+      children:
+        - id: PRC-041
+          name: Apply the excess
+        - id: PRC-042
+          name: Deduct overdue premium
+
+- id: CAP-006
+  name: Recoveries
+  from_problems: [PRB-008, PRB-009]
+  processes:
+    - id: PRC-050
+      name: Manage recoveries
+      children:
+        - id: PRC-051
+          name: Recover from at-fault parties
+        - id: PRC-052
+          name: Recover salvage proceeds
+
+- id: CAP-007
+  name: Finance reconciliation
+  from_problems: [PRB-006, PRB-017]
+  processes:
+    - id: PRC-060
+      name: Reconcile claim payments
+      children:
+        - id: PRC-061
+          name: Send the daily payment file to finance
+        - id: PRC-062
+          name: Match claims system, finance system and bank
+        - id: PRC-063
+          name: Close the month
