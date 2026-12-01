@@ -1,0 +1,7 @@
+requirement,kind,must_have,statement,comes_from,problem,capability,L2,L3,L4,step,rule
+REQ-F-001,functional,yes,The system shall extend a membership's expiry date by one year when the fee payment is recorded.,PRC-003,PRB-003; PRB-004,CAP-001,PRC-001,PRC-002,PRC-003,,
+REQ-F-002,functional,yes,The system shall only accept bookings from members whose annual fee is paid.,RUL-001,PRB-001; PRB-002; PRB-003; PRB-004,CAP-001; CAP-002,PRC-001; PRC-004,PRC-002; PRC-005,PRC-003; PRC-006,PRC-006.2,RUL-001
+REQ-F-003,functional,yes,The system shall show whether a room is free for a requested date and time.,PRC-006.1,PRB-001; PRB-002,CAP-002,PRC-004,PRC-005,PRC-006,PRC-006.1,
+REQ-F-004,functional,yes,The system shall reject a booking that overlaps an existing booking for the same room.,RUL-002,PRB-001; PRB-002,CAP-002,PRC-004,PRC-005,PRC-006,PRC-006.1,RUL-002
+REQ-F-005,functional,yes,The system shall email the member a confirmation when a booking is accepted.,PRC-006.3,PRB-001; PRB-002,CAP-002,PRC-004,PRC-005,PRC-006,PRC-006.3,
+REQ-N-001,non_functional,no,Booking confirmations shall be sent within one minute of the booking being accepted.,PRC-006,PRB-001; PRB-002,CAP-002,PRC-004,PRC-005,PRC-006,,

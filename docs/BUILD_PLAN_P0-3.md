@@ -75,7 +75,7 @@ Write the **acceptance rules first**, then the gold standard, then leave it for 
 
 | # | Task | Hrs | Done when |
 |---|---|---|---|
-| 2.1 | **Gold format** (`benchmarks/FORMAT.md`) and a validator that checks every gold file loads into the schemas and every link points to a real ID. | 1.5 | Validator passes on the mini fixture |
+| 2.1 | **Gold format** (`benchmarks/FORMAT.md`) and a validator that checks every gold file loads into the schemas and every link points to a real ID. | 1.5 | **Done 2 Dec 2026**: nested YAML (levels from nesting, steps auto-numbered, quotes → source spans), `python -m mamo.gold check` (lists every problem at once; writes `trace_matrix.csv`), `_template/` folder; mini case in gold format loads identical to the hand-built graph; 18 tests, 95 total |
 | 2.2 | **Insurance claims finance** (benchmark domain). Synthetic, type of problem only, no WCQ content. Aim for: problem ~1–2 pages, ~6–10 capabilities, ~10–15 processes across L2–L4, ~8–15 business rules, ~40–60 requirements. | 6 | Validator passes; `NOTES.md` has acceptance rules + build date |
 | 2.3 | **App product development** (transfer A), similar size, with L2–L4 processes and rules. Commit it, then don't open it during tuning. | 4.5 | As above |
 | 2.4 | **Small retail** (transfer B), similar size, with L2–L4 processes and rules. Same rule. | 4.5 | As above |

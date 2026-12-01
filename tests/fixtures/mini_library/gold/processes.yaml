@@ -1,0 +1,38 @@
+# Capabilities (L1) with nested processes: processes = L2, children = L3, their children = L4.
+# Steps go only inside an L4 and are numbered automatically (PRC-006.1, PRC-006.2, ...).
+- id: CAP-001
+  name: Membership management
+  from_problems: [PRB-003, PRB-004]
+  processes:
+    - id: PRC-001
+      name: Manage memberships
+      children:
+        - id: PRC-002
+          name: Renew a membership
+          actors: [Member, Library staff]
+          children:
+            - id: PRC-003
+              name: Record the fee payment
+              actors: [Library staff]
+              inputs: [Fee payment]
+              outputs: [Updated membership expiry date]
+
+- id: CAP-002
+  name: Room booking management
+  from_problems: [PRB-001, PRB-002]
+  processes:
+    - id: PRC-004
+      name: Manage room bookings
+      children:
+        - id: PRC-005
+          name: Take a booking
+          actors: [Member]
+          children:
+            - id: PRC-006
+              name: Confirm a booking
+              actors: [Member, Booking system]
+              steps:
+                - Check the room is free for the requested time       # PRC-006.1
+                - Check the member's fee is paid                      # PRC-006.2
+                - description: Send the booking confirmation          # PRC-006.3
+                  actor: Booking system

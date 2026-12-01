@@ -1,0 +1,10 @@
+# Business rules. applies_to: the processes or steps the rule governs (one or more).
+# quote (optional): where the rule comes from in problem.md, word for word.
+- id: RUL-001
+  statement: Only members with a paid annual fee can book a room.
+  quote: Only members whose annual fee is paid can book a room
+  applies_to: [PRC-003, PRC-006.2]
+- id: RUL-002
+  statement: A room cannot have two bookings with overlapping times.
+  quote: rooms are often double-booked
+  applies_to: [PRC-006.1]

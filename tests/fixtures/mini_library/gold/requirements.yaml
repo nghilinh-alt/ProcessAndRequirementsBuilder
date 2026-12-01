@@ -1,0 +1,24 @@
+# Requirements. REQ-F-xxx = functional, REQ-N-xxx = non-functional.
+# from: the process, step or rule it comes from (one or more).
+# must_have: false for nice-to-haves (scored separately); default true.
+- id: REQ-F-001
+  statement: The system shall extend a membership's expiry date by one year when the fee payment is recorded.
+  from: [PRC-003]
+- id: REQ-F-002
+  statement: The system shall only accept bookings from members whose annual fee is paid.
+  from: [RUL-001]
+- id: REQ-F-003
+  statement: The system shall show whether a room is free for a requested date and time.
+  acceptance:
+    - Shows free/booked for any 30-minute slot in the next 90 days
+  from: [PRC-006.1]
+- id: REQ-F-004
+  statement: The system shall reject a booking that overlaps an existing booking for the same room.
+  from: [RUL-002]
+- id: REQ-F-005
+  statement: The system shall email the member a confirmation when a booking is accepted.
+  from: [PRC-006.3]
+- id: REQ-N-001
+  statement: Booking confirmations shall be sent within one minute of the booking being accepted.
+  must_have: false
+  from: [PRC-006]

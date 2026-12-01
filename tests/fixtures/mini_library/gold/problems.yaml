@@ -1,0 +1,13 @@
+# Problem items. Each quote must appear exactly once in problem.md, word for word.
+- id: PRB-001
+  kind: pain_point
+  quote: rooms are often double-booked
+- id: PRB-002
+  kind: goal
+  quote: Members want to book rooms online and get a confirmation straight away
+- id: PRB-003
+  kind: constraint
+  quote: Only members whose annual fee is paid can book a room
+- id: PRB-004
+  kind: pain_point
+  quote: Staff also struggle to keep track of who has renewed their membership

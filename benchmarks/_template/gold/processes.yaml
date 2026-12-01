@@ -1,0 +1,16 @@
+# Capabilities (L1) → processes (L2) → children (L3) → children (L4) → steps. See benchmarks/FORMAT.md.
+# - id: CAP-001
+#   name: ...
+#   from_problems: [PRB-001]
+#   processes:
+#     - id: PRC-001
+#       name: ...
+#       children:
+#         - id: PRC-002
+#           name: ...
+#           children:
+#             - id: PRC-003
+#               name: ...
+#               steps:
+#                 - ...
+[]
