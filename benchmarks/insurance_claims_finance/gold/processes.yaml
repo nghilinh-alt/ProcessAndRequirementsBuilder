@@ -3,7 +3,7 @@
 
 - id: CAP-001
   name: Claim payments
-  from_problems: [PRB-001, PRB-002, PRB-010]
+  from_problems: [PRB-001, PRB-002, PRB-010, PRB-024]
   processes:
     - id: PRC-001
       name: Manage claim payments
@@ -49,12 +49,14 @@
                 - Deduct any overdue premium
                 - Pay the amount excluding GST if the customer is registered for GST and uses the car for business
             - id: PRC-008
-              name: Pay the customer
+              name: Run the customer payment batch
+              actors: [Payments officer]
+              outputs: [Bank payment file, Payments recorded against claims]
               steps:
-                - Check the customer's bank details are verified
-                - Submit the payment for approval
-                - Release the payment
-                - Record the payment against the claim
+                - Select approved customer payments
+                - Leave out payments on hold and payees whose bank details aren't verified
+                - Create the payment file for the bank
+                - Record each payment against its claim
 
 - id: CAP-002
   name: Payee management
@@ -65,22 +67,74 @@
       children:
         - id: PRC-011
           name: Set up a payee
+          children:
+            - id: PRC-013
+              name: Register a new payee
+              actors: [Payments officer]
+              steps:
+                - Record the payee's details (repairer or customer)
+                - Record the payee's bank details
+                - Check the bank details with the payee
+                - Make the payee available for payments
         - id: PRC-012
           name: Change a payee's bank details
+          children:
+            - id: PRC-014
+              name: Verify a bank detail change
+              actors: [Payments officer, Payee]
+              steps:
+                - Receive the change request
+                - Put payments to the payee on hold
+                - Contact the payee using the contact details already on file to confirm the change
+                - Record who confirmed the change, how and when
+                - Apply the new bank details and release the hold
 
 - id: CAP-003
   name: Payment controls
-  from_problems: [PRB-003, PRB-011, PRB-012, PRB-016, PRB-018]
+  from_problems: [PRB-003, PRB-011, PRB-012, PRB-016, PRB-018, PRB-020, PRB-021, PRB-022, PRB-023, PRB-025]
   processes:
     - id: PRC-020
       name: Control claim payments
       children:
         - id: PRC-021
           name: Approve payments
+          children:
+            - id: PRC-024
+              name: Check the payment is allowed
+              steps:
+                - Check the claim has been accepted
+                - For a repairer, check there is an approved quote and the invoice doesn't exceed it
+                - Check the payment doesn't exceed what the policy allows
+            - id: PRC-025
+              name: Approve a payment
+              actors: [Claims officer, Team leader, Claims manager, CFO]
+              steps:
+                - Route the payment to an approver with enough authority for the amount
+                - Check the approver didn't enter the payment
+                - Approve or reject the payment in the system
+                - Record who approved it and when
         - id: PRC-022
           name: Detect duplicate payments
+          children:
+            - id: PRC-026
+              name: Check for a duplicate invoice
+              steps:
+                - Compare the invoice with invoices already received for the same repairer and claim
+                - Flag a possible duplicate
+                - Resolve the flag before the invoice can be paid
         - id: PRC-023
           name: Hold and release payments
+          children:
+            - id: PRC-027
+              name: Place a payment hold
+              steps:
+                - Place a hold when the claim is under fraud review or the amount is in dispute
+                - Record the reason and who placed the hold
+            - id: PRC-028
+              name: Release a payment hold
+              steps:
+                - Confirm the fraud review or dispute is resolved
+                - Release the hold and record who released it
 
 - id: CAP-004
   name: Claim reserving
@@ -91,10 +145,38 @@
       children:
         - id: PRC-031
           name: Set the reserve at lodgement
+          children:
+            - id: PRC-034
+              name: Set the initial reserve
+              actors: [Claims officer]
+              steps:
+                - Record the claim when it is lodged
+                - Set the initial reserve for the claim
         - id: PRC-032
           name: Update the reserve
+          children:
+            - id: PRC-035
+              name: Update the reserve for the repair quote
+              actors: [Claims officer]
+              steps:
+                - Receive the repair quote
+                - Update the reserve to reflect the quote
+            - id: PRC-036
+              name: Reduce the reserve for a payment
+              steps:
+                - Record the payment against the claim
+                - Reduce the claim's reserve by the amount paid
         - id: PRC-033
           name: Report reserves at month-end
+          children:
+            - id: PRC-037
+              name: Produce the month-end reserve report
+              actors: [Finance team, CFO]
+              outputs: [Reserve report for the board]
+              steps:
+                - Total the outstanding reserves across open claims
+                - Show the reserve movements for the month
+                - Give the report to the CFO for the board
 
 - id: CAP-005
   name: Excess and premium collection
@@ -105,8 +187,25 @@
       children:
         - id: PRC-041
           name: Apply the excess
+          children:
+            - id: PRC-043
+              name: Decide how the excess is collected
+              actors: [Claims officer]
+              steps:
+                - Check whether the car is going to a partner repairer
+                - If it is, record that the repairer collects the excess from the customer
+                - If not, record that the excess is deducted from the customer payment
+                - Record when the excess has been collected
         - id: PRC-042
           name: Deduct overdue premium
+          children:
+            - id: PRC-044
+              name: Check the customer's premium position
+              actors: [Claims officer]
+              steps:
+                - Check whether the customer pays premium monthly
+                - Work out any premium overdue at the time of the claim
+                - Pass the overdue amount to the settlement calculation
 
 - id: CAP-006
   name: Recoveries
@@ -117,8 +216,40 @@
       children:
         - id: PRC-051
           name: Recover from at-fault parties
+          children:
+            - id: PRC-053
+              name: Identify a recovery
+              actors: [Claims officer]
+              steps:
+                - Record whether the other driver was at fault
+                - Record the at-fault driver and their insurer
+                - Assign the recovery to an owner
+            - id: PRC-054
+              name: Issue a recovery demand
+              steps:
+                - Send a demand to the at-fault driver or their insurer within 30 days of paying the claim
+                - Record the demand date and amount
+            - id: PRC-055
+              name: Track and receive a recovery
+              actors: [Finance team]
+              steps:
+                - Follow up demands that haven't been paid
+                - Record amounts recovered against the claim
         - id: PRC-052
           name: Recover salvage proceeds
+          children:
+            - id: PRC-056
+              name: Send a written-off car to salvage auction
+              steps:
+                - Record that the car has gone to the auction house
+                - Record the sale date and the expected proceeds
+            - id: PRC-057
+              name: Receive salvage proceeds
+              actors: [Finance team]
+              steps:
+                - Expect the proceeds about 3 weeks after the sale
+                - Match the proceeds received to the claim
+                - Follow up proceeds that haven't arrived
 
 - id: CAP-007
   name: Finance reconciliation
@@ -129,7 +260,36 @@
       children:
         - id: PRC-061
           name: Send the daily payment file to finance
+          children:
+            - id: PRC-064
+              name: Produce the daily payment file
+              outputs: [Daily payment file]
+              steps:
+                - Extract the day's payments from the claims system
+                - Send the file to the finance system
         - id: PRC-062
           name: Match claims system, finance system and bank
+          children:
+            - id: PRC-065
+              name: Match payments across the three sources
+              steps:
+                - Match claims system payments to the finance system
+                - Match finance system payments to the bank statement
+                - List anything that doesn't match
+            - id: PRC-066
+              name: Resolve unmatched items
+              actors: [Finance team]
+              steps:
+                - Investigate each unmatched item
+                - Correct the record in the right system
+                - Record how it was resolved
         - id: PRC-063
           name: Close the month
+          children:
+            - id: PRC-067
+              name: Close claims finance for the month
+              actors: [Finance manager, CFO]
+              steps:
+                - Confirm all payments are matched or resolved
+                - Confirm reserves are up to date
+                - Sign off the month

@@ -35,5 +35,123 @@
   statement: The system shall record whether a customer is registered for GST and uses the car for business, and pay those customers the amount excluding GST.
   from: [RUL-003]
 - id: REQ-F-012
-  statement: The system shall only pay a customer to bank details that have been verified.
-  from: [PRC-008.1]
+  statement: The system shall pay customers in a batch, producing a payment file for the bank of approved customer payments that are not on hold.
+  from: [PRC-008]
+
+# --- CAP-002 Payee management ---
+- id: REQ-F-013
+  statement: The system shall keep one record for each payee (repairer or customer) with their bank details, used for all their payments.
+  from: [PRC-013.1, PRC-013.2]
+- id: REQ-F-014
+  statement: The system shall hold all payments to a payee whose bank details have changed until the change has been checked with the payee.
+  from: [RUL-005]
+- id: REQ-F-015
+  statement: The system shall record who checked a bank detail change with the payee, how and when.
+  from: [PRC-014.4]
+- id: REQ-F-016
+  statement: The system shall not pay a new payee until their bank details have been checked with them.
+  from: [PRC-013.3]
+
+# --- CAP-003 Payment controls ---
+- id: REQ-F-017
+  statement: The system shall route each payment for approval to someone whose delegated authority covers the amount.
+  from: [RUL-006]
+- id: REQ-F-018
+  statement: The system shall hold the delegation of authority limits in a table that finance can maintain.
+  from: [RUL-006]
+- id: REQ-F-019
+  statement: The system shall record each approval or rejection in the system with who made it and when.
+  from: [PRC-025.3, PRC-025.4]
+- id: REQ-F-020
+  statement: The system shall prevent the person who entered a payment from approving it.
+  from: [RUL-007]
+- id: REQ-F-021
+  statement: The system shall flag a repairer invoice as a possible duplicate when it matches an invoice already received for the same repairer and claim.
+  from: [PRC-026.1, PRC-026.2]
+- id: REQ-F-022
+  statement: The system shall not pay an invoice flagged as a possible duplicate until the flag is resolved.
+  from: [RUL-012]
+- id: REQ-F-023
+  statement: The system shall let staff place a hold on payments for a claim under fraud review or with an amount in dispute, and shall not pay held payments.
+  from: [RUL-008]
+- id: REQ-F-024
+  statement: The system shall record the reason for each payment hold, who placed it and who released it.
+  from: [PRC-027.2, PRC-028.2]
+- id: REQ-F-025
+  statement: The system shall not pay a repairer invoice unless there is an approved quote for the repair.
+  from: [RUL-009]
+- id: REQ-F-026
+  statement: The system shall send a repairer invoice that exceeds the approved quote for re-approval before it can be paid.
+  from: [RUL-009]
+- id: REQ-F-027
+  statement: The system shall not allow a payment that exceeds what the policy allows.
+  from: [RUL-010]
+- id: REQ-F-028
+  statement: The system shall not allow payments on a claim that has not been accepted.
+  from: [RUL-011]
+- id: REQ-F-029
+  statement: The system shall notify approvers of payments waiting for their approval.
+  must_have: false
+  from: [PRC-025.1]
+
+# --- CAP-004 Claim reserving ---
+- id: REQ-F-030
+  statement: The system shall require a reserve to be set when a claim is lodged.
+  from: [RUL-013]
+- id: REQ-F-031
+  statement: The system shall prompt for the reserve to be updated when a repair quote is recorded against the claim.
+  from: [RUL-013]
+- id: REQ-F-032
+  statement: The system shall reduce a claim's reserve automatically by the amount of each payment made.
+  from: [RUL-013]
+- id: REQ-F-033
+  statement: The system shall produce a month-end report of outstanding reserves and reserve movements for the board.
+  from: [PRC-037]
+
+# --- CAP-005 Excess and premium collection ---
+- id: REQ-F-034
+  statement: The system shall record for each claim whether the excess is collected by a partner repairer or deducted from the customer payment.
+  from: [PRC-043.2, PRC-043.3]
+- id: REQ-F-035
+  statement: The system shall show any premium overdue at the time of the claim when the customer settlement is calculated.
+  from: [PRC-044.2, PRC-044.3]
+
+# --- CAP-006 Recoveries ---
+- id: REQ-F-036
+  statement: The system shall record whether the other driver was at fault, and the at-fault driver and their insurer.
+  from: [PRC-053.1, PRC-053.2]
+- id: REQ-F-037
+  statement: The system shall assign each recovery to an owner.
+  from: [PRC-053.3]
+- id: REQ-F-038
+  statement: The system shall alert the recovery owner when a demand has not been sent within 30 days of paying the claim.
+  from: [RUL-014]
+- id: REQ-F-039
+  statement: The system shall record recovery demands and amounts recovered against the claim.
+  from: [PRC-054.2, PRC-055.2]
+- id: REQ-F-040
+  statement: The system shall list outstanding recoveries, showing demands that haven't been paid.
+  from: [PRC-055.1]
+- id: REQ-F-041
+  statement: The system shall record when a written-off car is sold at auction and the proceeds expected.
+  from: [PRC-056.2]
+- id: REQ-F-042
+  statement: The system shall flag salvage proceeds not received about 3 weeks after the sale.
+  from: [RUL-015]
+- id: REQ-F-043
+  statement: The system shall match salvage proceeds received to the claim.
+  from: [PRC-057.2]
+
+# --- CAP-007 Finance reconciliation ---
+- id: REQ-F-044
+  statement: The system shall produce a daily file of payments from the claims system for the finance system.
+  from: [PRC-064]
+- id: REQ-F-045
+  statement: The system shall automatically match payments between the claims system, the finance system and the bank statement.
+  from: [PRC-065.1, PRC-065.2]
+- id: REQ-F-046
+  statement: The system shall list unmatched payments for investigation and record how each was resolved.
+  from: [PRC-065.3, PRC-066.3]
+- id: REQ-F-047
+  statement: The system shall let the finance manager sign off the month once all payments are matched or resolved.
+  from: [PRC-067]

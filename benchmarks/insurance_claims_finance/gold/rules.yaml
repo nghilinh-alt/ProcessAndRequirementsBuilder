@@ -15,3 +15,47 @@
   statement: Repairers are paid in a weekly batch.
   quote: Repairers are paid in a weekly batch
   applies_to: [PRC-006]
+- id: RUL-005
+  statement: Any change to a payee's bank details must be checked with the payee before Titan pays them.
+  quote: Any change to a payee's bank details must be checked with the payee before we pay
+  applies_to: [PRC-014, PRC-008.2]
+- id: RUL-006
+  statement: "Payments are approved under a delegation of authority table: claims officer up to $5,000; team leader up to $20,000 (the brief also mentions $25,000: either is accepted); claims manager up to $50,000; above $50,000 the CFO."
+  quote: claims officers can approve payments up to $5,000
+  applies_to: [PRC-025.1]
+- id: RUL-007
+  statement: The person who enters a payment cannot approve it.
+  quote: Sometimes the person who keys in a payment also approves it
+  applies_to: [PRC-025.2]
+- id: RUL-008
+  statement: Payments are stopped while a claim is under fraud review or the amount is in dispute.
+  quote: payments should be stopped while a claim is under fraud review or while the amount is in dispute
+  applies_to: [PRC-027, PRC-006.2, PRC-008.2]
+- id: RUL-009
+  statement: A repairer is only paid against an approved quote, and an invoice above the approved quote is not paid without re-approval.
+  quote: repairers invoice more than the approved quote
+  applies_to: [PRC-024.2, PRC-004.2]
+- id: RUL-010
+  statement: A payment cannot exceed what the policy allows.
+  quote: some payments go over what the policy allows
+  applies_to: [PRC-024.3]
+- id: RUL-011
+  statement: Only accepted claims are paid.
+  quote: sometimes we pay claims that should have been declined
+  applies_to: [PRC-024.1]
+- id: RUL-012
+  statement: Each repairer invoice is paid once only.
+  quote: We paid the same repairer invoice twice
+  applies_to: [PRC-026]
+- id: RUL-013
+  statement: A reserve is set when a claim is lodged, updated when the repair quote comes in, and reduced as payments are made.
+  quote: a reserve is set when a claim is lodged and should be updated when the repair quote comes in and reduced as payments are made
+  applies_to: [PRC-034, PRC-035, PRC-036]
+- id: RUL-014
+  statement: When the other driver is at fault, a demand is sent to them or their insurer within 30 days of paying the claim.
+  quote: we should send a demand to them or their insurer within 30 days of paying the claim
+  applies_to: [PRC-054]
+- id: RUL-015
+  statement: Salvage proceeds are paid to Titan about 3 weeks after the auction sale.
+  quote: proceeds are paid to us about 3 weeks after the sale
+  applies_to: [PRC-057.1]

@@ -56,3 +56,21 @@
 - id: PRB-019
   kind: actor
   quote: "Attendees: Priya (CFO), Mark (Claims Manager), Josh (Finance Manager), Sam (claims officer), Lee (payments officer)"
+- id: PRB-020
+  kind: pain_point
+  quote: we pay repairers without a quote on file
+- id: PRB-021
+  kind: pain_point
+  quote: repairers invoice more than the approved quote
+- id: PRB-022
+  kind: pain_point
+  quote: some payments go over what the policy allows
+- id: PRB-023
+  kind: pain_point
+  quote: sometimes we pay claims that should have been declined
+- id: PRB-024
+  kind: goal
+  quote: Customer payments should also go out in a batch rather than one at a time
+- id: PRB-025
+  kind: constraint
+  quote: payments should be stopped while a claim is under fraud review or while the amount is in dispute

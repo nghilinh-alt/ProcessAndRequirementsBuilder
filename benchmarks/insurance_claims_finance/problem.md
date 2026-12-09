@@ -24,13 +24,14 @@ Priya
 
 Attendees: Priya (CFO), Mark (Claims Manager), Josh (Finance Manager), Sam (claims officer), Lee (payments officer)
 
-- Payments go to two groups: repairers (most of the money) and customers (cash settlements, hire car and towing refunds, total loss payouts). Repairers are paid in a weekly batch.
+- Payments go to two groups: repairers (most of the money) and customers (cash settlements, hire car and towing refunds, total loss payouts). Repairers are paid in a weekly batch. Customer payments should also go out in a batch rather than one at a time.
 - Approvals: claims officers can approve payments up to $5,000, team leaders up to $20,000, Mark up to $50,000, anything above that needs Priya. Approvals are done by email and nobody can find them later. Sometimes the person who keys in a payment also approves it.
 - Mark said team leaders can approve up to $25,000 now (was this changed? Josh to check).
 - The excess (usually $800) should be taken off what we pay the customer. If the car goes to one of our partner repairers, the repairer collects the excess from the customer instead and we pay the repairer the invoice minus the excess. Sam says the excess often gets missed, so we pay it twice in effect.
 - Some customers pay their premium monthly. If a customer is behind on premium when they claim, the overdue amount should come off the claim payment. Nobody does this consistently.
 - GST: repairer invoices include GST and we claim the GST back. For customers who are registered for GST and use the car for business, we only pay the amount excluding GST. Sam says officers don't always know whether a customer is registered for GST.
 - Reserves: a reserve is set when a claim is lodged and should be updated when the repair quote comes in and reduced as payments are made. In practice reserves are rarely updated after lodgement.
+- Claims leakage (Mark): we pay repairers without a quote on file, repairers invoice more than the approved quote, some payments go over what the policy allows, and sometimes we pay claims that should have been declined.
 - Payment holds: payments should be stopped while a claim is under fraud review or while the amount is in dispute. Today this relies on someone remembering.
 - Recoveries: when the other driver is at fault we should send a demand to them or their insurer within 30 days of paying the claim. Mark estimates at least $300k a year is not recovered.
 - Salvage: write-offs go to the auction house; proceeds are paid to us about 3 weeks after the sale.

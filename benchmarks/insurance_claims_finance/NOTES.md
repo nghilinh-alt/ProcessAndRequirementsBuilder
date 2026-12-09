@@ -41,6 +41,9 @@ These rules go into the LLM judge's fixed prompt (task 2.5) and apply identicall
 | Date | What was done | Hrs | Commit |
 |---|---|---|---|
 | 2 Dec 2026 | Scenario defined by Linh (setting, scope, pain points, actors/systems, rule areas, brief format). problem.md drafted by Claude from Linh's inputs; figures (approval limits, $800 excess, $180k duplicates, $42k bank-detail fraud, 6-day month-end, $300k unrecovered, 30-day demand) are placeholders for Linh to confirm or change. | | |
+| 2 Dec 2026 | Outline agreed by Linh (7 capabilities, 7 L2, 17 L3). Claim payments drafted by Claude in full; Linh reviewed: customer payments go in a batch; claims leakage to be covered. **Brief changed** (after a51da65, before any gold commit) to add: customer payments in a batch; a claims-leakage workshop bullet (no quote on file, invoice over approved quote, payments over policy allowance, claims that should have been declined), from Linh's pain points. Payee management and Payment controls drafted by Claude for Linh's review. | | |
+| 2 Dec 2026 | Linh confirmed: verify bank details for new payees too; confirm changes using contact details already on file. (These edits were overwritten by an editor auto-save before commit 7c682b5; restored 9 Dec.) | | |
+| 9 Dec 2026 | Drafts for capabilities 1–3 restored. Claim reserving, Excess and premium collection, Recoveries and Finance reconciliation drafted by Claude from the brief only, for Linh's review. | | |
 
 ## 3. Re-review (at least a week after building)
 
