@@ -47,5 +47,16 @@ These rules go into the LLM judge's fixed prompt (task 2.5) and apply identicall
 
 ## 3. Re-review (at least a week after building)
 
-Re-reviewed on: ____ · changes made:
--
+Re-reviewed on: **20 Dec 2026** (11 days after the 9 Dec build). Review decisions provided by Linh on 20 Dec 2026 (from a review done the week of 14 Dec; nothing was written down at the time). Applied to the gold files by Claude the same day. Acceptance rules (section 1) unchanged.
+
+**Overall:** keep the seven capabilities; targeted corrections to make requirements testable, strengthen controls, and move reporting/convenience aspects to nice-to-have.
+
+Changes made:
+- Claim payments: REQ-F-003 (no double excess deduction), REQ-F-011 (GST treatment from registration + business use), REQ-F-012 (batch excludes unverified payees), REQ-F-005 (batch frequency left to RUL-004, not the requirement).
+- Payee management: REQ-F-014 (confirm using contact details on file), REQ-F-015 (record verification outcomes for new payees and changes), REQ-F-016 (independent verification for new payees).
+- Payment controls: REQ-F-018 (only authorised staff change the delegation table; changes recorded), REQ-F-021 (duplicates on invoice number or amount too), REQ-F-024 (authorised release with evidence), REQ-F-027 (explicit comparison with the policy allowance). Team leader $20,000/$25,000 treatment unchanged.
+- Claim reserving: REQ-F-031 (reserve must be reviewed and updated or confirmed on an approved quote); REQ-F-033 split: accurate month-end figures (must-have) + board report format (new REQ-F-049, nice-to-have).
+- Excess and premium: new REQ-F-048 (track excess collection status and outstanding amounts, must-have).
+- Recoveries: REQ-F-038 (record demand date; show recoveries with no demand in 30 days, must-have) + alert as new REQ-F-050 (nice-to-have); REQ-F-040 (outstanding amounts and overdue follow-ups); REQ-F-042 (identify overdue salvage proceeds, must-have) + alert as new REQ-F-051 (nice-to-have).
+- Finance reconciliation: REQ-F-045 (identify unmatched and duplicate transactions), REQ-F-046 (record adjustments and resolutions), REQ-F-047 (auditable sign-off).
+- Unchanged: REQ-F-029 stays nice-to-have; all other priorities unchanged.

@@ -1,0 +1,7 @@
+# REQ-F-### functional, REQ-N-### non-functional. must_have defaults to true.
+# - id: REQ-F-001
+#   statement: The system shall ...
+#   acceptance:
+#     - ...
+#   from: [PRC-003.1, RUL-001]
+[]

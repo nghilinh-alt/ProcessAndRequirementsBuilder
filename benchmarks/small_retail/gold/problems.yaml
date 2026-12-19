@@ -1,0 +1,6 @@
+# Problem items. kind: statement | actor | goal | constraint | pain_point
+# quote must appear exactly once in problem.md, word for word.
+# - id: PRB-001
+#   kind: pain_point
+#   quote: ...
+[]
