@@ -1,5 +1,49 @@
-# - id: RUL-001
-#   statement: ...
-#   quote: ...            # optional, word for word from problem.md
-#   applies_to: [PRC-003]
-[]
+# BookFlow business rules. applies_to: processes or steps. quote: optional, word for word.
+- id: RUL-001
+  statement: Every feature request is assessed by product before it goes on the backlog.
+  quote: Every request should be assessed by product before it goes on the backlog
+  applies_to: [PRC-005]
+- id: RUL-002
+  statement: Every backlog item has a recorded priority.
+  quote: Every backlog item must have a priority
+  applies_to: [PRC-013]
+- id: RUL-003
+  statement: Nothing goes into development until product has approved it and it has acceptance criteria.
+  quote: Nothing should go into development until product has approved it and it has acceptance criteria
+  applies_to: [PRC-034]
+- id: RUL-004
+  statement: Delivery dates committed to customers are controlled by product (the brief leaves Sales' role open; either reading is accepted).
+  quote: Dana said only product can commit to dates
+  applies_to: [PRC-024]
+- id: RUL-005
+  statement: Releases go out every two weeks.
+  quote: Releases go out every two weeks
+  applies_to: [PRC-023.1]
+- id: RUL-006
+  statement: Every feature passes its required tests before release.
+  quote: every feature must pass its tests before release
+  applies_to: [PRC-035, PRC-044.1]
+- id: RUL-007
+  statement: No release goes out with an open critical defect.
+  quote: No release can go out with an open critical defect
+  applies_to: [PRC-036, PRC-044.2]
+- id: RUL-008
+  statement: Anything that touches customer personal information has a security review before release.
+  quote: Anything that touches customer personal information must have a security review before release
+  applies_to: [PRC-044.3]
+- id: RUL-009
+  statement: Customer-facing screens meet WCAG 2.1 AA accessibility.
+  quote: Customer-facing screens must meet WCAG 2.1 AA accessibility
+  applies_to: [PRC-044.4]
+- id: RUL-010
+  statement: A production release needs approval from both the Head of Product and the Development Lead.
+  quote: A production release needs approval from both the Head of Product and the Development Lead
+  applies_to: [PRC-045]
+- id: RUL-011
+  statement: An emergency fix can skip the normal process only with the Development Lead's approval, and must be reviewed within two working days.
+  quote: Emergency fixes can skip the normal process, but only with the Development Lead's approval, and they must be reviewed within two working days
+  applies_to: [PRC-046]
+- id: RUL-012
+  statement: Every released feature links back to the backlog item it came from.
+  quote: Every released feature should link back to the backlog item it came from
+  applies_to: [PRC-044.5]

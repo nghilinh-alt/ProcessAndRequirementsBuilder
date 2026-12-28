@@ -1,16 +1,199 @@
-# Capabilities (L1) → processes (L2) → children (L3) → children (L4) → steps. See benchmarks/FORMAT.md.
-# - id: CAP-001
-#   name: ...
-#   from_problems: [PRB-001]
-#   processes:
-#     - id: PRC-001
-#       name: ...
-#       children:
-#         - id: PRC-002
-#           name: ...
-#           children:
-#             - id: PRC-003
-#               name: ...
-#               steps:
-#                 - ...
-[]
+# BookFlow: capabilities (L1) → L2 → L3 → L4. Outline approved by Linh (20 Dec 2026; confirmed 29 Dec 2026).
+
+- id: CAP-001
+  name: Feature request management
+  from_problems: [PRB-002, PRB-009, PRB-010]
+  processes:
+    - id: PRC-001
+      name: Manage feature requests
+      children:
+        - id: PRC-002
+          name: Capture a request
+          children:
+            - id: PRC-004
+              name: Log a feature request
+              actors: [Support, Sales, Product team, Development team]
+              steps:
+                - Receive the request (email, Zendesk ticket, Slack, sales or the team)
+                - Record who asked for it and why
+                - Check whether it has already been requested
+                - Add it to the single list of feature requests
+        - id: PRC-003
+          name: Assess a request
+          children:
+            - id: PRC-005
+              name: Assess a feature request
+              actors: [Product Manager, Head of Product]
+              steps:
+                - Product reviews the request
+                - Decide to accept it, reject it or ask for more information
+                - Add accepted requests to the backlog in Jira
+                - Tell the requester the outcome
+
+- id: CAP-002
+  name: Backlog prioritisation
+  from_problems: [PRB-005, PRB-011]
+  processes:
+    - id: PRC-010
+      name: Prioritise the backlog
+      children:
+        - id: PRC-011
+          name: Set and record priority
+          children:
+            - id: PRC-013
+              name: Prioritise a backlog item
+              actors: [Product Manager]
+              steps:
+                - Assign a priority to the item
+                - Record the priority and the reason in Jira
+                - Review priorities before each sprint is planned
+        - id: PRC-012
+          name: Handle a priority change mid-sprint
+          children:
+            - id: PRC-014
+              name: Change priorities during a sprint
+              actors: [Head of Product, Development Lead]
+              steps:
+                - Raise the proposed change
+                - Product decides whether the sprint changes
+                - Record the change, who approved it and why
+                - Tell the development team
+
+- id: CAP-003
+  name: Release planning
+  from_problems: [PRB-004, PRB-007, PRB-013, PRB-014, PRB-024]
+  processes:
+    - id: PRC-020
+      name: Plan releases
+      children:
+        - id: PRC-021
+          name: Build the release plan
+          children:
+            - id: PRC-023
+              name: Maintain the release plan
+              actors: [Head of Product, Product Manager]
+              outputs: [Release plan visible to management]
+              steps:
+                - Assign approved backlog items to a fortnightly release
+                - Publish the plan where management can see it
+                - Update the plan when scope changes
+        - id: PRC-022
+          name: Control delivery-date commitments
+          children:
+            - id: PRC-024
+              name: Agree a delivery date with a customer
+              actors: [Sales Manager, Head of Product]
+              steps:
+                - Sales asks for a date for a prospect
+                - Product checks the release plan
+                - Product agrees or declines the date
+                - Record the commitment against the backlog item
+
+- id: CAP-004
+  name: Development and testing
+  from_problems: [PRB-003, PRB-006, PRB-012, PRB-015, PRB-016]
+  processes:
+    - id: PRC-030
+      name: Develop and test features
+      children:
+        - id: PRC-031
+          name: Prepare a feature for development
+          children:
+            - id: PRC-034
+              name: Approve a feature for development
+              actors: [Product Manager, Business Analyst]
+              steps:
+                - Check product has approved the item
+                - Check acceptance criteria are written
+                - Mark the item ready for development
+        - id: PRC-032
+          name: Test a feature
+          children:
+            - id: PRC-035
+              name: Test a feature against its acceptance criteria
+              actors: [QA Tester]
+              steps:
+                - Identify the required tests for the feature
+                - Run the tests
+                - Record the results
+                - Mark the feature passed or failed
+        - id: PRC-033
+          name: Manage defects
+          children:
+            - id: PRC-036
+              name: Log and resolve a defect
+              actors: [QA Tester, Software Developers]
+              steps:
+                - Log the defect with its severity
+                - Assign it to a developer
+                - Fix and retest
+                - Close the defect
+
+- id: CAP-005
+  name: Release approval and deployment
+  from_problems: [PRB-006, PRB-017, PRB-018, PRB-019, PRB-020, PRB-021, PRB-025]
+  processes:
+    - id: PRC-040
+      name: Approve and deploy releases
+      children:
+        - id: PRC-041
+          name: Run release checks
+          children:
+            - id: PRC-044
+              name: Check a release is ready
+              actors: [QA Tester, Development Lead]
+              steps:
+                - Confirm every feature has passed its required tests
+                - Confirm there are no open critical defects
+                - Confirm changes touching customer personal information have had a security review
+                - Confirm customer-facing screens meet WCAG 2.1 AA
+                - Confirm every feature links to its backlog item
+        - id: PRC-042
+          name: Approve a release
+          children:
+            - id: PRC-045
+              name: Approve and deploy a release
+              actors: [Head of Product, Development Lead]
+              steps:
+                - Head of Product approves the release
+                - Development Lead approves the release
+                - Deploy to production with GitHub Actions
+                - Tell support what is in the release
+        - id: PRC-043
+          name: Handle an emergency release
+          children:
+            - id: PRC-046
+              name: Deploy an emergency fix
+              actors: [Development Lead]
+              steps:
+                - Development Lead approves the emergency fix
+                - Deploy the fix
+                - Review the fix within two working days
+                - Record the review outcome
+
+- id: CAP-006
+  name: Feedback and monitoring
+  from_problems: [PRB-022]
+  processes:
+    - id: PRC-050
+      name: Manage customer feedback
+      children:
+        - id: PRC-051
+          name: Capture feedback on live features
+          children:
+            - id: PRC-053
+              name: Record customer feedback
+              actors: [Customer Support Manager]
+              steps:
+                - Record the feedback in Zendesk
+                - Link the feedback to the feature it is about
+        - id: PRC-052
+          name: Link feedback to the backlog
+          children:
+            - id: PRC-054
+              name: Feed feedback into the backlog
+              actors: [Product Manager]
+              steps:
+                - Review feedback for each feature regularly
+                - Create or update backlog items from the feedback
+                - Tell support the outcome

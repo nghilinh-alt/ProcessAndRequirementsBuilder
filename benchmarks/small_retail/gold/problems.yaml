@@ -1,6 +1,73 @@
-# Problem items. kind: statement | actor | goal | constraint | pain_point
-# quote must appear exactly once in problem.md, word for word.
-# - id: PRB-001
-#   kind: pain_point
-#   quote: ...
-[]
+# HomeNest problem items. Each quote appears exactly once in problem.md, word for word.
+- id: PRB-001
+  kind: statement
+  quote: now have three stores across Brisbane plus an online store, with about 25 staff
+- id: PRB-002
+  kind: pain_point
+  quote: we still run most of the business on spreadsheets and messages
+- id: PRB-003
+  kind: pain_point
+  quote: The numbers in each store and online never agree
+- id: PRB-004
+  kind: pain_point
+  quote: Customers buy things online that we don't actually have
+- id: PRB-005
+  kind: pain_point
+  quote: When we move stock between stores it often isn't written down
+- id: PRB-006
+  kind: pain_point
+  quote: Our best sellers keep selling out, while slow lines sit in the back room for months
+- id: PRB-007
+  kind: goal
+  quote: I want a proper way of running stock, sales, returns, suppliers and staff
+- id: PRB-008
+  kind: constraint
+  quote: Online orders must never be accepted for more than we have available to sell
+- id: PRB-009
+  kind: constraint
+  quote: Each product should have a reorder point
+- id: PRB-010
+  kind: constraint
+  quote: Stock transfers between stores must be recorded when they leave one store and when they arrive at the other
+- id: PRB-011
+  kind: constraint
+  quote: Any discount over 10% needs a store manager's approval
+- id: PRB-012
+  kind: constraint
+  quote: change-of-mind returns are accepted within 30 days with proof of purchase
+- id: PRB-013
+  kind: pain_point
+  quote: some refunds go through with no proof of purchase
+- id: PRB-014
+  kind: constraint
+  quote: Lena said refunds over $100 need a store manager
+- id: PRB-015
+  kind: constraint
+  quote: Any purchase order over $2,000 needs Mia's approval
+- id: PRB-016
+  kind: pain_point
+  quote: supplier invoices sometimes don't match what actually arrived
+- id: PRB-017
+  kind: constraint
+  quote: Stock adjustments (damaged, lost or found stock) of more than $250 must be authorised by Ollie or Mia
+- id: PRB-018
+  kind: constraint
+  quote: Every stock adjustment, refund and approval needs to be traceable to who did it
+- id: PRB-019
+  kind: constraint
+  quote: Rosters must take staff availability into account and meet our obligations under the award
+- id: PRB-020
+  kind: constraint
+  quote: Each store needs at least two staff on at all times
+- id: PRB-021
+  kind: actor
+  quote: "Attendees: Sophie (Owner), Mia (Operations Manager), Jack (Store Manager, Paddington), Lena (Store Manager, New Farm), Sam (Store Manager, Carindale), Ollie (Inventory Coordinator), Grace (Purchasing Officer)"
+- id: PRB-022
+  kind: pain_point
+  quote: Staff change prices by hand in Square
+- id: PRB-023
+  kind: pain_point
+  quote: managers struggle to cover Saturdays and the Christmas rush
+- id: PRB-024
+  kind: pain_point
+  quote: Ollie says the Shopify numbers are only updated once a week from the spreadsheet

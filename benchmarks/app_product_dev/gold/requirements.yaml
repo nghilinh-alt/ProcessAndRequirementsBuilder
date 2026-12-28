@@ -1,7 +1,119 @@
-# REQ-F-### functional, REQ-N-### non-functional. must_have defaults to true.
-# - id: REQ-F-001
-#   statement: The system shall ...
-#   acceptance:
-#     - ...
-#   from: [PRC-003.1, RUL-001]
-[]
+# BookFlow requirements. REQ-F functional, REQ-N non-functional. must_have defaults to true.
+
+# --- CAP-001 Feature request management ---
+- id: REQ-F-001
+  statement: The system shall keep a single list of feature requests from every channel (email, Zendesk, Slack, sales and the team).
+  from: [PRC-004.1, PRC-004.4]
+- id: REQ-F-002
+  statement: The system shall record who asked for each feature request and why.
+  from: [PRC-004.2]
+- id: REQ-F-003
+  statement: The system shall identify possible duplicate feature requests and link repeats to the original request.
+  from: [PRC-004.3]
+- id: REQ-F-004
+  statement: The system shall let support create a feature request directly from a Zendesk ticket.
+  must_have: false
+  from: [PRC-004.1]
+- id: REQ-F-005
+  statement: The system shall record product's assessment of each request (accept, reject or more information needed) with the reason, and only product shall be able to add a request to the backlog.
+  from: [RUL-001]
+- id: REQ-F-006
+  statement: The system shall notify the requester of the assessment outcome.
+  must_have: false
+  from: [PRC-005.4]
+
+# --- CAP-002 Backlog prioritisation ---
+- id: REQ-F-007
+  statement: The system shall not allow a backlog item to be planned into a sprint or release without a recorded priority.
+  from: [RUL-002]
+- id: REQ-F-008
+  statement: The system shall record who set each priority and the reason.
+  from: [PRC-013.2]
+- id: REQ-F-009
+  statement: The system shall only allow product to change the scope of a sprint once it has started.
+  from: [PRC-014.2]
+- id: REQ-F-010
+  statement: The system shall record every change to a sprint's scope or priorities, with who approved it and why.
+  from: [PRC-014.3]
+- id: REQ-F-011
+  statement: The system shall notify the development team when sprint priorities change.
+  must_have: false
+  from: [PRC-014.4]
+
+# --- CAP-003 Release planning ---
+- id: REQ-F-012
+  statement: The system shall maintain a release plan showing which backlog items are in each fortnightly release.
+  from: [PRC-023.1, RUL-005]
+- id: REQ-F-013
+  statement: The system shall make the release plan visible to management.
+  from: [PRC-023.2]
+- id: REQ-F-014
+  statement: The system shall keep a history of changes to the release plan.
+  from: [PRC-023.3]
+- id: REQ-F-015
+  statement: The system shall show the planned release for a backlog item when a delivery date is being considered for a customer.
+  from: [PRC-024.2]
+- id: REQ-F-016
+  statement: The system shall require product approval before a delivery date is committed to a customer.
+  from: [RUL-004]
+- id: REQ-F-017
+  statement: The system shall record each customer delivery commitment against its backlog item, with who agreed it.
+  from: [PRC-024.4]
+
+# --- CAP-004 Development and testing ---
+- id: REQ-F-018
+  statement: The system shall not allow an item to move into development unless product has approved it and its acceptance criteria are recorded.
+  from: [RUL-003]
+- id: REQ-F-019
+  statement: The system shall hold an agreed list of required tests for each feature.
+  from: [PRC-035.1]
+- id: REQ-F-020
+  statement: The system shall record test results against each feature's acceptance criteria.
+  from: [PRC-035.3, PRC-035.4]
+- id: REQ-F-021
+  statement: The system shall record each defect with its severity, including critical.
+  from: [PRC-036.1]
+- id: REQ-F-022
+  statement: The system shall track each defect to closure, including the retest result.
+  from: [PRC-036.3, PRC-036.4]
+
+# --- CAP-005 Release approval and deployment ---
+- id: REQ-F-023
+  statement: The system shall confirm that every feature in a release has passed its required tests before the release can be approved.
+  from: [RUL-006]
+- id: REQ-F-024
+  statement: The system shall block a release while any critical defect is open.
+  from: [RUL-007]
+- id: REQ-F-025
+  statement: The system shall flag changes that touch customer personal information and require a recorded security review before release.
+  from: [RUL-008]
+- id: REQ-F-026
+  statement: The system shall require a recorded WCAG 2.1 AA accessibility check for customer-facing screens before release.
+  from: [RUL-009]
+- id: REQ-F-027
+  statement: The system shall require recorded approval from both the Head of Product and the Development Lead before a production deployment.
+  from: [RUL-010]
+- id: REQ-F-028
+  statement: The system shall link each released feature to its backlog item and not allow a release to include changes with no backlog item.
+  from: [RUL-012]
+- id: REQ-F-029
+  statement: The system shall provide an emergency release route that requires and records the Development Lead's approval.
+  from: [RUL-011]
+- id: REQ-F-030
+  statement: The system shall track the review of each emergency fix due within two working days and show overdue reviews.
+  from: [RUL-011, PRC-046.3]
+- id: REQ-F-031
+  statement: The system shall make release notes listing what is in each release available to support before it is deployed.
+  from: [PRC-045.4]
+
+# --- CAP-006 Feedback and monitoring ---
+- id: REQ-F-032
+  statement: The system shall record customer feedback on live features and link it to the feature it is about.
+  from: [PRC-053.1, PRC-053.2]
+- id: REQ-F-033
+  statement: The system shall let product review the feedback for each feature and create or update backlog items from it.
+  from: [PRC-054.1, PRC-054.2]
+- id: REQ-F-034
+  statement: The system shall show support the outcome of feedback they have passed to product.
+  must_have: false
+  from: [PRC-054.3]

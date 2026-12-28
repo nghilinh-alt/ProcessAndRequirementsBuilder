@@ -1,16 +1,187 @@
-# Capabilities (L1) → processes (L2) → children (L3) → children (L4) → steps. See benchmarks/FORMAT.md.
-# - id: CAP-001
-#   name: ...
-#   from_problems: [PRB-001]
-#   processes:
-#     - id: PRC-001
-#       name: ...
-#       children:
-#         - id: PRC-002
-#           name: ...
-#           children:
-#             - id: PRC-003
-#               name: ...
-#               steps:
-#                 - ...
-[]
+# HomeNest: capabilities (L1) → L2 → L3 → L4. Outline approved by Linh (20 Dec 2026; confirmed 29 Dec 2026).
+
+- id: CAP-001
+  name: Inventory management
+  from_problems: [PRB-002, PRB-003, PRB-004, PRB-017, PRB-018, PRB-024]
+  processes:
+    - id: PRC-001
+      name: Manage inventory
+      children:
+        - id: PRC-002
+          name: Keep stock levels in step
+          children:
+            - id: PRC-004
+              name: Update stock levels for every movement
+              actors: [Inventory Coordinator]
+              steps:
+                - Record each sale, return, receipt, transfer and adjustment against the store's stock
+                - Update the stock available to sell online from the stores' stock
+        - id: PRC-003
+          name: Adjust stock
+          children:
+            - id: PRC-005
+              name: Record a stock adjustment
+              actors: [Store Managers, Inventory Coordinator, Operations Manager]
+              steps:
+                - Record the adjustment and the reason (damaged, lost or found)
+                - Get authorisation from the Inventory Coordinator or Operations Manager if it is over $250
+                - Record who made and who authorised the adjustment
+
+- id: CAP-002
+  name: Sales
+  from_problems: [PRB-004, PRB-008, PRB-011, PRB-022]
+  processes:
+    - id: PRC-010
+      name: Manage sales transactions
+      children:
+        - id: PRC-011
+          name: Sell in store and online
+          children:
+            - id: PRC-013
+              name: Accept an online order
+              steps:
+                - Check the quantity ordered is available to sell
+                - Accept the order only if it is
+                - Reduce the stock available to sell
+            - id: PRC-014
+              name: Make an in-store sale
+              actors: [Sales Assistants]
+              steps:
+                - Sell at the set price in Square
+                - Reduce the store's stock
+        - id: PRC-012
+          name: Apply discounts
+          children:
+            - id: PRC-015
+              name: Apply a discount
+              actors: [Sales Assistants, Store Managers]
+              steps:
+                - Enter the discount
+                - Get a store manager's approval if it is over 10%
+                - Record who gave and who approved the discount
+
+- id: CAP-003
+  name: Returns and refunds
+  from_problems: [PRB-012, PRB-013, PRB-014, PRB-018]
+  processes:
+    - id: PRC-020
+      name: Process returns and refunds
+      children:
+        - id: PRC-021
+          name: Accept a return
+          children:
+            - id: PRC-023
+              name: Check a return against the refund policy
+              actors: [Sales Assistants]
+              steps:
+                - Decide whether it is a change-of-mind return or a faulty item
+                - For change of mind, check it is within 30 days and there is proof of purchase
+                - For a faulty item, handle it under the Australian Consumer Law
+        - id: PRC-022
+          name: Approve and issue a refund
+          children:
+            - id: PRC-024
+              name: Issue a refund
+              actors: [Sales Assistants, Store Managers]
+              steps:
+                - Get a store manager's approval if the refund is over the threshold
+                - Issue the refund
+                - Return the item to stock if it can be sold
+                - Record who issued and who approved the refund
+
+- id: CAP-004
+  name: Suppliers and purchasing
+  from_problems: [PRB-002, PRB-015, PRB-016]
+  processes:
+    - id: PRC-030
+      name: Manage purchasing
+      children:
+        - id: PRC-031
+          name: Raise and approve a purchase order
+          children:
+            - id: PRC-034
+              name: Raise a purchase order
+              actors: [Purchasing Officer, Operations Manager]
+              steps:
+                - Create the purchase order with the products, quantities and prices
+                - Get the Operations Manager's approval if it is over $2,000
+                - Send the purchase order to the supplier
+        - id: PRC-032
+          name: Receive goods
+          children:
+            - id: PRC-035
+              name: Check a delivery against its purchase order
+              actors: [Store Managers, Inventory Coordinator]
+              steps:
+                - Count what arrived
+                - Compare it with the purchase order
+                - Record any shortfall or wrong items
+                - Add the goods received to stock
+        - id: PRC-033
+          name: Match supplier invoices
+          children:
+            - id: PRC-036
+              name: Match a supplier invoice
+              actors: [Purchasing Officer]
+              steps:
+                - Match the invoice to the purchase order and the goods received
+                - Query differences with the supplier
+                - Approve the invoice for payment in Xero
+
+- id: CAP-005
+  name: Stock replenishment
+  from_problems: [PRB-005, PRB-006, PRB-009, PRB-010]
+  processes:
+    - id: PRC-040
+      name: Replenish stock
+      children:
+        - id: PRC-041
+          name: Reorder below the reorder point
+          children:
+            - id: PRC-043
+              name: Flag products for reorder
+              actors: [Purchasing Officer]
+              steps:
+                - Set a reorder point for each product
+                - Flag products whose stock falls below it
+                - Raise a purchase order for flagged products
+        - id: PRC-042
+          name: Transfer stock between stores
+          children:
+            - id: PRC-044
+              name: Transfer stock to another store
+              actors: [Store Managers, Inventory Coordinator]
+              steps:
+                - Record the transfer when the stock leaves the sending store
+                - Record the receipt when it arrives at the other store
+                - Follow up transfers that haven't been received
+
+- id: CAP-006
+  name: Staff rostering
+  from_problems: [PRB-019, PRB-020, PRB-023]
+  processes:
+    - id: PRC-050
+      name: Manage rosters
+      children:
+        - id: PRC-051
+          name: Build a roster
+          children:
+            - id: PRC-053
+              name: Build a store roster
+              actors: [Store Managers]
+              steps:
+                - Record each staff member's availability
+                - Roster staff only when they are available
+                - Make sure at least two staff are on at all times
+                - Check the roster meets award obligations
+                - Publish the roster in Deputy
+        - id: PRC-052
+          name: Change a roster
+          children:
+            - id: PRC-054
+              name: Change a published roster
+              actors: [Store Managers, Sales Assistants]
+              steps:
+                - Record the requested change in Deputy
+                - Check availability, minimum staffing and award obligations still hold
+                - Tell the affected staff

@@ -1,6 +1,76 @@
-# Problem items. kind: statement | actor | goal | constraint | pain_point
-# quote must appear exactly once in problem.md, word for word.
-# - id: PRB-001
-#   kind: pain_point
-#   quote: ...
-[]
+# BookFlow problem items. Each quote appears exactly once in problem.md, word for word.
+- id: PRB-001
+  kind: statement
+  quote: Our product is a subscription booking app for small businesses such as hairdressers, beauty salons and fitness studios
+- id: PRB-002
+  kind: pain_point
+  quote: Feature requests arrive by email, through support tickets in Zendesk and in Slack, and nobody has the full list
+- id: PRB-003
+  kind: pain_point
+  quote: Developers sometimes start work before anything has been approved
+- id: PRB-004
+  kind: pain_point
+  quote: Sales promises features to prospects without talking to product
+- id: PRB-005
+  kind: pain_point
+  quote: Priorities change in the middle of a sprint
+- id: PRB-006
+  kind: pain_point
+  quote: two of our last five releases broke something customers noticed
+- id: PRB-007
+  kind: pain_point
+  quote: I can't get a straight answer on what is in the next release
+- id: PRB-008
+  kind: goal
+  quote: we build the right features, and we ship them predictably and safely
+- id: PRB-009
+  kind: goal
+  quote: Dana wants one place to capture every feature request, with who asked for it and why
+- id: PRB-010
+  kind: constraint
+  quote: Every request should be assessed by product before it goes on the backlog
+- id: PRB-011
+  kind: constraint
+  quote: Every backlog item must have a priority
+- id: PRB-012
+  kind: constraint
+  quote: Nothing should go into development until product has approved it and it has acceptance criteria
+- id: PRB-013
+  kind: constraint
+  quote: Ben said sales needs to be able to commit to dates for big prospects
+- id: PRB-014
+  kind: goal
+  quote: Dana wants a release plan that shows what is in each release and that management can see
+- id: PRB-015
+  kind: constraint
+  quote: every feature must pass its tests before release, but there is no agreed list of required tests
+- id: PRB-016
+  kind: constraint
+  quote: No release can go out with an open critical defect
+- id: PRB-017
+  kind: constraint
+  quote: Anything that touches customer personal information must have a security review before release
+- id: PRB-018
+  kind: constraint
+  quote: Customer-facing screens must meet WCAG 2.1 AA accessibility
+- id: PRB-019
+  kind: constraint
+  quote: A production release needs approval from both the Head of Product and the Development Lead
+- id: PRB-020
+  kind: constraint
+  quote: Emergency fixes can skip the normal process, but only with the Development Lead's approval, and they must be reviewed within two working days
+- id: PRB-021
+  kind: goal
+  quote: Every released feature should link back to the backlog item it came from
+- id: PRB-022
+  kind: pain_point
+  quote: that feedback never gets back to product
+- id: PRB-023
+  kind: actor
+  quote: "Attendees: Rachel (CEO), Dana (Head of Product), Tom (Product Manager), Amir (BA), Kate (Development Lead), Leo (QA Tester), Priya (Customer Support Manager), Ben (Sales Manager)"
+- id: PRB-024
+  kind: statement
+  quote: Releases go out every two weeks
+- id: PRB-025
+  kind: pain_point
+  quote: I found out about a release when customers started calling

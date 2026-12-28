@@ -12,7 +12,7 @@
 
 ## 1. Acceptance rules (write and commit BEFORE the gold standard)
 
-Written on: 20 Dec 2026 (principles decided by Linh: same as the insurance benchmark; wording by Claude, approved by Linh) · commit: ____
+Written on: 20 Dec 2026 (principles decided by Linh: same as the insurance benchmark; wording by Claude, approved by Linh) · commit: 4807e5b
 
 These rules go into the LLM judge's fixed prompt (task 2.5) and apply identically in every experiment.
 
@@ -44,6 +44,7 @@ These rules go into the LLM judge's fixed prompt (task 2.5) and apply identicall
 | Date | What was done | Hrs | Commit |
 |---|---|---|---|
 | 20 Dec 2026 | Scenario defined by Linh (setting, scope, problems, people and systems, rules, mixed-source brief; thinking done the week of 14 Dec, not written down at the time). problem.md drafted by Claude from Linh's scenario; thresholds and dates in the brief are placeholders for Linh to confirm or change. | | |
+| 29 Dec 2026 | Capability outline approved by Linh (6 capabilities, set 20 Dec; confirmed 29 Dec). Full gold standard (BookFlow: L4 activities, steps, rules, requirements) drafted by Claude from the brief only, for Linh's review. | | |
 
 ## 3. Re-review (at least a week after building)
 

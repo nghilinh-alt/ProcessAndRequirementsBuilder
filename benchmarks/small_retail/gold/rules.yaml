@@ -1,5 +1,49 @@
-# - id: RUL-001
-#   statement: ...
-#   quote: ...            # optional, word for word from problem.md
-#   applies_to: [PRC-003]
-[]
+# HomeNest business rules. applies_to: processes or steps. quote: optional, word for word.
+- id: RUL-001
+  statement: Online orders are never accepted for more than is available to sell.
+  quote: Online orders must never be accepted for more than we have available to sell
+  applies_to: [PRC-013.1, PRC-013.2]
+- id: RUL-002
+  statement: Each product has a reorder point; stock below it is flagged for reordering.
+  quote: Each product should have a reorder point
+  applies_to: [PRC-043]
+- id: RUL-003
+  statement: Stock transfers are recorded when they leave one store and when they arrive at the other.
+  quote: Stock transfers between stores must be recorded when they leave one store and when they arrive at the other
+  applies_to: [PRC-044.1, PRC-044.2]
+- id: RUL-004
+  statement: Any discount over 10% needs a store manager's approval.
+  quote: Any discount over 10% needs a store manager's approval
+  applies_to: [PRC-015.2]
+- id: RUL-005
+  statement: Change-of-mind returns are accepted within 30 days with proof of purchase; faulty items are handled under the Australian Consumer Law.
+  quote: change-of-mind returns are accepted within 30 days with proof of purchase
+  applies_to: [PRC-023.2, PRC-023.3]
+- id: RUL-006
+  statement: Refunds over a threshold need a store manager's approval ($100 or $200; the brief leaves it unresolved and either is accepted).
+  quote: Lena said refunds over $100 need a store manager
+  applies_to: [PRC-024.1]
+- id: RUL-007
+  statement: Any purchase order over $2,000 needs the Operations Manager's approval.
+  quote: Any purchase order over $2,000 needs Mia's approval
+  applies_to: [PRC-034.2]
+- id: RUL-008
+  statement: Goods received are checked against the purchase order.
+  quote: Goods received must be checked against the purchase order
+  applies_to: [PRC-035]
+- id: RUL-009
+  statement: Stock adjustments of more than $250 must be authorised by the Inventory Coordinator or the Operations Manager.
+  quote: Stock adjustments (damaged, lost or found stock) of more than $250 must be authorised by Ollie or Mia
+  applies_to: [PRC-005.2]
+- id: RUL-010
+  statement: Every stock adjustment, refund and approval is traceable to who did it.
+  quote: Every stock adjustment, refund and approval needs to be traceable to who did it
+  applies_to: [PRC-005.3, PRC-024.4, PRC-015.3]
+- id: RUL-011
+  statement: Rosters take staff availability into account and meet award obligations.
+  quote: Rosters must take staff availability into account and meet our obligations under the award
+  applies_to: [PRC-053.2, PRC-053.4, PRC-054.2]
+- id: RUL-012
+  statement: Each store has at least two staff on at all times.
+  quote: Each store needs at least two staff on at all times
+  applies_to: [PRC-053.3, PRC-054.2]
